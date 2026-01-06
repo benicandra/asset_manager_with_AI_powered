@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --muted: #737373;
+  --border: #e5e5e5;
+  --accent: #0a0a0a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --muted: #a3a3a3;
+    --border: #262626;
+    --accent: #fafafa;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .swiss-container {
+    @apply max-w-7xl mx-auto px-6 md:px-12 lg:px-18;
+  }
+  
+  .swiss-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6;
+  }
+  
+  .swiss-card {
+    @apply bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 
+           transition-all duration-200 hover:border-neutral-400 dark:hover:border-neutral-600;
+  }
+  
+  .swiss-input {
+    @apply w-full px-4 py-3 bg-transparent border border-neutral-300 dark:border-neutral-700
+           focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100
+           placeholder:text-neutral-400 transition-colors;
+  }
+  
+  .swiss-button {
+    @apply px-6 py-3 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900
+           font-medium hover:bg-neutral-700 dark:hover:bg-neutral-300 transition-colors;
+  }
+}
